@@ -3,6 +3,7 @@
 // Oculto mientras se ve el vídeo; aparece al bajar con el nombre, el menú de
 // secciones (solo escritorio) y el selector ES/GL. El script le pone data-scrolled.
 import LangSwitch from "./LangSwitch.astro";
+import { Mail, Download } from "@lucide/astro";
 import { ui, links, type Lang } from "../data/web";
 
 interface Props { lang: Lang }
@@ -36,10 +37,10 @@ const sfx = lang === "es" ? "" : "-gl"; // los ids de ancla del bloque gallego l
        al dejar atrás el vídeo, con el mismo data-scrolled que el header. -->
   <div data-header class="contact-bar md:hidden fixed bottom-0 inset-x-0 z-40 flex gap-2 p-3 bg-[#EFF2EE]/95 backdrop-blur-md border-t border-[#14241E]/15 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
     <a href={`mailto:${links.email}`} class="flex-1 inline-flex items-center justify-center gap-2 min-h-12 rounded-lg bg-[#1F5A45] text-white text-sm font-semibold">
-      {t.contactCta}
+      <Mail class="w-4 h-4" aria-hidden="true" />{t.contactCta}
     </a>
     <a href={links.cvPdf[lang]} download class="flex-1 inline-flex items-center justify-center gap-2 min-h-12 rounded-lg border border-[#1F5A45]/50 text-[#1F5A45] text-sm font-semibold">
-      {t.downloadCvShort}
+      <Download class="w-4 h-4" aria-hidden="true" />{t.downloadCvShort}
     </a>
   </div>
 </div>
