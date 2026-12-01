@@ -7,7 +7,8 @@
     "telefono": "+34 608 720 216",
     "email": "pabloblazquezgil@gmail.com",
     "linkedin": "linkedin.com/in/pabloblazquezgil",
-    "portfolio": "pabloblazquezgil.vercel.app"
+    "portfolio": "pabloblazquezgil.vercel.app",
+    "webcv": "pabloblazquezgilcv.vercel.app"
   },
   "disponibilidad": "Dispoñible desde febreiro de 2027 · Remoto, híbrido ou presencial en Santiago, Rías Baixas, Vigo e A Coruña",
   "etiquetas": {
@@ -22,29 +23,48 @@
     "otros": "Outros datos",
     "trabajos": "Traballos audiovisuais seleccionados"
   },
-  "perfil": "Bioquímico con Mestrado en Neurociencias (Matrícula de Honra no TFM) especializado en comunicación científica, produción audiovisual e coordinación de proxectos. Dous anos coordinando a comunicación e a divulgación do Centro de Astrobioloxía (CSIC-INTA), fundador da asociación de divulgación ANOVAciencia e coordinador de proxectos educativos STEAM. Agora en Berlín, producindo vídeo para redes e YouTube e aplicando intelixencia artificial á creación de contido. Quero unir rigor científico e narrativa audiovisual ao servizo da innovación e da sustentabilidade en Galicia.",
-  "clave": ["Comunicación científica", "Divulgación", "Produción e edición de vídeo", "Xestión de redes sociais", "Xestión de proxectos", "Proxectos europeos", "Organización de eventos", "SEO e contidos dixitais", "IA aplicada a contidos", "Educación STEAM"],
-  "orden": ["martina", "docu", "vermis", "cab", "anova", "usc", "uex"],
+  "perfil": "Bioquímico con Mestrado en Neurociencias (Matrícula de Honra no TFM). Traballo en comunicación científica, vídeo e coordinación de proxectos. Estiven dous anos coordinando a comunicación e a divulgación do Centro de Astrobioloxía (CSIC-INTA), e fundei a asociación de divulgación ANOVAciencia. Tamén coordinei proxectos educativos STEAM. Agora estou en Berlín, facendo vídeo para redes e YouTube e usando intelixencia artificial para crear contido. Quero xuntar rigor científico e vídeo ao servizo da innovación e da sustentabilidade en Galicia.",
+  "clave": [
+    "Comunicación científica",
+    "Divulgación",
+    "Produción e edición de vídeo",
+    "Redes sociais",
+    "Xestión de proxectos",
+    "Proxectos europeos",
+    "Organización de eventos",
+    "SEO e contidos dixitais",
+    "IA aplicada a contidos",
+    "Educación STEAM"
+  ],
+  "orden": [
+    "martina",
+    "docu",
+    "vermis",
+    "cab",
+    "anova",
+    "usc",
+    "uex"
+  ],
   "experiencia": {
     "martina": {
-      "cargo": "Comunicador audiovisual (Erasmus para Mozos Emprendedores)",
+      "cargo": "Comunicador audiovisual (Erasmus para Xóvenes Emprendedores)",
       "entidad": "Martina Flor Studio, axencia de deseño gráfico",
       "lugar": "Berlín (Alemaña)",
       "fechas": "10/2026 – 01/2027",
       "puntos": [
         "Gravación e edición de vídeo para redes sociais e YouTube.",
-        "Investigación e implantación de ferramentas de intelixencia artificial para a creación de vídeo e a xestión de contido en redes sociais.",
+        "Proba e uso de ferramentas de intelixencia artificial para crear vídeo e xestionar contido nas redes sociais.",
         "Traballo diario en inglés nun equipo creativo internacional."
       ]
     },
     "docu": {
       "cargo": "Codirector e produtor",
-      "entidad": "Docu Galicia, episodio piloto de serie documental",
+      "entidad": "Docu Galicia, episodio piloto «Areal do Tambre» de serie documental",
       "lugar": "Galicia",
-      "fechas": "02/2026 – 06/2026",
+      "fechas": "02/2026 – actualidade",
       "puntos": [
-        "Desenvolvemento, produción e rodaxe do episodio piloto dunha serie documental sobre Galicia, xunto a un realizador.",
-        "Proxecto actualmente en fase de montaxe."
+        "Produción e gravación do episodio piloto dunha serie documental sobre Galicia, xunto a un realizador.",
+        "Agora está en montaxe."
       ]
     },
     "vermis": {
@@ -53,9 +73,9 @@
       "lugar": "Santiago de Compostela",
       "fechas": "07/2025 – 01/2026",
       "puntos": [
-        "Coordinación de proxectos educativos para fomentar vocacións científicas e dun equipo multidisciplinar, con seguimento do cronograma.",
-        "Deseño e impartición de obradoiros STEAM (bioloxía, física, química, robótica, programación, impresión 3D e electrónica) adaptados a cada idade.",
-        "Metodoloxías maker, design thinking e aprendizaxe experiencial; acompañamento de proxectos e prototipos do alumnado."
+        "Coordinación de proxectos educativos para espertar vocacións científicas e dun equipo de distintas áreas, co seguimento do calendario.",
+        "Obradoiros STEAM (bioloxía, física, química, robótica, programación, impresión 3D e electrónica) adaptados a cada idade.",
+        "Metodoloxías maker e design thinking; apoio aos proxectos e prototipos do alumnado."
       ]
     },
     "cab": {
@@ -64,10 +84,10 @@
       "lugar": "Torrejón de Ardoz (Madrid)",
       "fechas": "03/2023 – 03/2025",
       "puntos": [
-        "Deseño e implementación de estratexias de comunicación para proxectos científicos.",
-        "Produción de vídeo, deseño gráfico e xestión de redes sociais; campañas SEO e narrativa para medios dixitais.",
+        "Plans de comunicación para proxectos científicos.",
+        "Vídeo, deseño gráfico e redes sociais; campañas SEO e contidos para medios dixitais.",
         "Organización de eventos científicos e institucionais (PhDays, Día Internacional da Muller e a Nena na Ciencia) e participación en congresos internacionais.",
-        "Coordinación con investigadores e equipos de comunicación para achegar descubrimentos ao público xeral."
+        "Traballo con investigadores e equipos de comunicación para explicar os descubrimentos ao público xeral."
       ]
     },
     "anova": {
@@ -76,9 +96,9 @@
       "lugar": "Santiago de Compostela",
       "fechas": "2023 – 08/2025",
       "puntos": [
-        "Creación e xestión de contido divulgativo en YouTube e redes sociais: vídeos educativos e documentais científicos.",
+        "Contidos divulgativos para YouTube e redes sociais: vídeos educativos e documentais científicos.",
         "Entrevistas a investigadores, entre eles científicos da NASA e expertos en química prebiótica.",
-        "Obradoiros e eventos de divulgación para público xeral e escolares; colaboracións con entidades científicas e culturais."
+        "Obradoiros e eventos de divulgación para público xeral e escolares; colaboración con entidades científicas e culturais."
       ]
     },
     "usc": {
@@ -87,7 +107,7 @@
       "lugar": "Santiago de Compostela",
       "fechas": "09/2020 – 06/2021",
       "puntos": [
-        "Deseño e avaliación de fármacos fronte a proteínas clave na esquizofrenia mediante técnicas bioquímicas e biofísicas; análise estatística de datos."
+        "Deseño e avaliación de fármacos contra proteínas clave na esquizofrenia, con técnicas bioquímicas e biofísicas; análise estatística de datos."
       ]
     },
     "uex": {
@@ -96,13 +116,22 @@
       "lugar": "Cáceres",
       "fechas": "03/2019 – 06/2020",
       "puntos": [
-        "Caracterización de bacterias multirresistentes e ensaios de sensibilidade a antibióticos; análise de datos e informes técnicos."
+        "Caracterización de bacterias multirresistentes e probas de sensibilidade a antibióticos; análise de datos e informes técnicos."
       ]
     }
   },
   "formacion": [
-    { "titulo": "Mestrado en Neurociencias", "entidad": "Universidade de Santiago de Compostela", "fechas": "2020 – 2021", "nota": "Matrícula de Honra no Traballo Fin de Mestrado" },
-    { "titulo": "Grao en Bioquímica", "entidad": "Universidad de Extremadura", "fechas": "2016 – 2020" }
+    {
+      "titulo": "Mestrado en Neurociencias",
+      "entidad": "Universidade de Santiago de Compostela",
+      "fechas": "2020 – 2021",
+      "nota": "Matrícula de Honra no Traballo Fin de Mestrado"
+    },
+    {
+      "titulo": "Grao en Bioquímica",
+      "entidad": "Universidad de Extremadura",
+      "fechas": "2016 – 2020"
+    }
   ],
   "premios": [
     "1.º Premio a Iniciativa en Economía Azul, Local Creative Jam de ATLIC, programa Blue Leader (Vedra, 2025).",
@@ -119,12 +148,30 @@
     "Congresos: Galicia BioDays; II Congreso Internacional de Bioloxía Sintética, STEAM e Innovación Social (2023); II Encontro de Comunicación CSIC (2023)"
   ],
   "competencias": [
-    { "grupo": "Vídeo e deseño", "items": "Adobe Premiere Pro, After Effects, Photoshop, Lightroom, DaVinci Resolve (edición e cor), Blender (3D), Canva" },
-    { "grupo": "Foto e vídeo de campo", "items": "Fotografía de natureza, deportiva, retrato e eventos; gravación aérea con dron (licenza A1/A2/A3 e STS ES 01-02)" },
-    { "grupo": "Dixital", "items": "Redes sociais, YouTube, community management, SEO, WordPress, HTML, CSS, JavaScript" },
-    { "grupo": "Intelixencia artificial", "items": "Ferramentas de IA xenerativa para vídeo e automatización da xestión de contido en redes" },
-    { "grupo": "Xestión", "items": "Planificación de proxectos e cronogramas, coordinación de equipos multidisciplinares, Notion, Google Workspace" },
-    { "grupo": "Ciencia", "items": "Bioquímica, neurociencia, microbioloxía, análise estatística, redacción de informes técnicos" }
+    {
+      "grupo": "Vídeo e deseño",
+      "items": "Adobe Premiere Pro, After Effects, Photoshop, Lightroom, DaVinci Resolve (edición e cor), Blender (3D), Canva"
+    },
+    {
+      "grupo": "Foto e vídeo de campo",
+      "items": "Fotografía de natureza, deportiva, retrato e eventos; gravación aérea con dron (licenza A1/A2/A3 e STS ES 01-02)"
+    },
+    {
+      "grupo": "Dixital",
+      "items": "Redes sociais, YouTube, community management, SEO, WordPress, HTML, CSS, JavaScript"
+    },
+    {
+      "grupo": "Intelixencia artificial",
+      "items": "Ferramentas de IA xenerativa para vídeo e automatización da xestión de contido en redes"
+    },
+    {
+      "grupo": "Xestión",
+      "items": "Planificación de proxectos e cronogramas, coordinación de equipos multidisciplinares, Notion, Google Workspace"
+    },
+    {
+      "grupo": "Ciencia",
+      "items": "Bioquímica, neurociencia, microbioloxía, análise estatística, redacción de informes técnicos"
+    }
   ],
   "idiomas": [
     "Galego: fluído",
@@ -136,5 +183,15 @@
     "Licenza de piloto de drons A1/A2/A3 e STS ES 01-02 (2024)."
   ],
   "trabajos": [],
-  "secciones": ["perfil", "clave", "experiencia", "formacion", "premios", "competencias", "cursos", "idiomas", "otros"]
+  "secciones": [
+    "perfil",
+    "clave",
+    "experiencia",
+    "formacion",
+    "premios",
+    "competencias",
+    "cursos",
+    "idiomas",
+    "otros"
+  ]
 }

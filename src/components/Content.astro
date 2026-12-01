@@ -3,8 +3,8 @@
 // formación, contacto y pie). index.astro lo pinta dos veces (es y gl) y el CSS
 // enseña solo el del idioma activo. Todo el texto sale de src/data/.
 import {
-  Download, ChevronDown, Mail, MapPin, CalendarCheck, GraduationCap, Award,
-  Languages, Clapperboard, ExternalLink, Play, ChevronsUpDown,
+  ChevronDown, Mail,
+  ExternalLink, Play, ChevronsUpDown,
 } from "@lucide/astro";
 import LangSwitch from "./LangSwitch.astro";
 import { cv, ui, links, galleryItems, type Lang } from "../data/web";
@@ -61,8 +61,8 @@ const socials = [
             <p class="text-lg md:text-xl text-[#1A4535]">{d.titular}</p>
           </div>
           <ul class="space-y-1.5 text-sm text-[#4B5E55]">
-            <li class="flex items-start gap-2"><MapPin class="w-4 h-4 shrink-0 mt-0.5 text-[#1F5A45]" aria-hidden="true" />{t.location}</li>
-            <li class="flex items-start gap-2"><CalendarCheck class="w-4 h-4 shrink-0 mt-0.5 text-[#1F5A45]" aria-hidden="true" />{d.disponibilidad}</li>
+            <li class="flex items-start gap-2">{t.location}</li>
+            <li class="flex items-start gap-2">{d.disponibilidad}</li>
           </ul>
           <div class="flex flex-wrap gap-3">
             <a
@@ -70,13 +70,13 @@ const socials = [
               download
               class="inline-flex items-center gap-2 px-5 py-3 bg-[#1F5A45] hover:bg-[#143D2F] text-white font-medium rounded-lg text-sm transition-colors duration-300"
             >
-              <Download class="w-4 h-4" aria-hidden="true" />{t.downloadCv}
+              {t.downloadCv}
             </a>
             <a
               href={`mailto:${links.email}`}
               class="inline-flex items-center gap-2 px-5 py-3 border border-[#1F5A45]/40 text-[#1F5A45] hover:bg-[#1F5A45]/5 font-medium rounded-lg text-sm transition-colors duration-300"
             >
-              <Mail class="w-4 h-4" aria-hidden="true" />{t.contactCta}
+              {t.contactCta}
             </a>
           </div>
           <p class="text-[#2F4239] text-base md:text-[1.05rem] leading-relaxed max-w-[62ch]">{d.perfil}</p>
@@ -174,7 +174,7 @@ const socials = [
                   </>
                 ) : (
                   <div class="w-full h-full flex flex-col items-start justify-end gap-2 p-4 text-white/85 bg-[#1F5A45]">
-                    <Clapperboard class="w-7 h-7" aria-hidden="true" />
+                    
                     <span class="text-sm font-medium">{t.inProgress}</span>
                   </div>
                 )}
@@ -214,8 +214,8 @@ const socials = [
       <div class="md:col-span-9 space-y-6">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-8">
         <div class="space-y-3">
-          <h3 class="flex items-center gap-2 text-base font-display font-semibold text-[#14241E]">
-            <GraduationCap class="w-4 h-4" aria-hidden="true" />{d.etiquetas.formacion}
+          <h3 class="text-base font-display font-semibold text-[#14241E]">
+            {d.etiquetas.formacion}
           </h3>
           <ul class="space-y-3 text-sm">
             {d.formacion.map((f) => (
@@ -228,16 +228,16 @@ const socials = [
           </ul>
         </div>
         <div class="space-y-3">
-          <h3 class="flex items-center gap-2 text-base font-display font-semibold text-[#14241E]">
-            <Award class="w-4 h-4" aria-hidden="true" />{d.etiquetas.premios}
+          <h3 class="text-base font-display font-semibold text-[#14241E]">
+            {d.etiquetas.premios}
           </h3>
           <ul class="space-y-2 text-sm text-[#4B5E55] leading-snug list-disc pl-4 marker:text-[#1F5A45]/60">
             {d.premios.map((p) => <li>{p}</li>)}
           </ul>
         </div>
         <div class="space-y-3">
-          <h3 class="flex items-center gap-2 text-base font-display font-semibold text-[#14241E]">
-            <Languages class="w-4 h-4" aria-hidden="true" />{d.etiquetas.idiomas}
+          <h3 class="text-base font-display font-semibold text-[#14241E]">
+            {d.etiquetas.idiomas}
           </h3>
           <ul class="space-y-1.5 text-sm text-[#4B5E55] leading-snug">
             {d.idiomas.map((i) => <li>{i}</li>)}
@@ -317,7 +317,7 @@ const socials = [
             download
             class="inline-flex items-center gap-2 px-5 py-3 bg-white border border-[#C5D4CA] text-[#1F5A45] hover:border-[#1F5A45]/50 font-medium rounded-lg text-sm transition-colors"
           >
-            <Download class="w-4 h-4" aria-hidden="true" />{t.downloadCv}
+            {t.downloadCv}
           </a>
         </div>
       </div>
