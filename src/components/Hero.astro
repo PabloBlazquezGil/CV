@@ -26,6 +26,9 @@ const btn =
   class="relative w-full h-[min(56.25vw,100svh)] lg:h-screen overflow-hidden bg-black"
 >
   <div class="absolute inset-0 w-full h-full overflow-hidden" id="hero-inner">
+    <!-- Capa de scroll: al bajar, el vídeo hace zoom (global.css, "Scrollytelling").
+         Va aparte del contenedor del vídeo porque este ya usa transform para centrarse. -->
+    <div class="hero-fx-media absolute inset-0">
     <!-- Contenedor que cubre toda la sección sin franjas negras. -->
     <div
       id="hero-video-box"
@@ -44,6 +47,10 @@ const btn =
         aria-label="Vídeo CV de Pablo Blázquez Gil"
       ></video>
     </div>
+    </div>
+
+    <!-- Velo negro que se va cerrando al bajar. No recoge clics. -->
+    <div class="hero-fx-dim absolute inset-0 bg-black pointer-events-none" aria-hidden="true"></div>
 
     <!-- Capa invisible: el primer clic activa el sonido desde el principio;
          los siguientes pausan o reanudan. -->
@@ -68,6 +75,7 @@ const btn =
          Se ve los primeros segundos y al pasar el ratón; el script (main.ts) quita
          data-intro y el CSS (global.css) decide cuándo se muestra. Va debajo de los
          controles en el orden de tabulación. -->
+    <div class="hero-fx-text absolute inset-0 pointer-events-none">
     <div class="hero-title absolute inset-x-0 bottom-0 px-4 pb-4 pt-16 lg:px-8 lg:pb-8 lg:pt-32 bg-gradient-to-t from-black/70 via-black/35 to-transparent text-white">
       <p class="font-display text-xl min-[420px]:text-2xl lg:text-5xl font-extrabold leading-none" style="letter-spacing:-0.015em">Pablo Blázquez Gil</p>
       <p class="hidden min-[420px]:block mt-1 lg:mt-3 text-sm lg:text-xl text-white/90 max-w-[40ch] lg:max-w-[48ch]" data-i18n="titular">{titular}</p>
@@ -78,6 +86,7 @@ const btn =
       >
         <span data-i18n="scrollHint">{t.scrollHint}</span><ChevronDown class="w-4 h-4" aria-hidden="true" />
       </a>
+    </div>
     </div>
 
     <!-- Controles de vídeo. En táctil: siempre visibles. En escritorio:

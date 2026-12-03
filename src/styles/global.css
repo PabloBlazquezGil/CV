@@ -228,3 +228,98 @@ html[data-touch] .hero-controls {
 @media (prefers-reduced-motion: reduce) {
   .hero-title, .contact-bar { transition: none; }
 }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   SCROLLYTELLING
+   El movimiento está ligado al scroll con CSS puro: animation-timeline.
+   · view(): la animación avanza según lo visible que esté ese elemento.
+   · view-timeline (en #hero): los hijos del vídeo usan la posición de la portada.
+   Cómo se reparte:
+   1. Portada (data en Hero.astro): el vídeo hace zoom y se oscurece al bajar,
+      y el texto sube más rápido y se funde.
+   2. Resto de la página (data-fx en Content.astro): los títulos (data-fx="title")
+      suben más despacio que el contenido y se funden; los bloques (data-fx="block")
+      entran pasando de borrosos a nítidos.
+   Rendimiento: solo se animan transform y opacity (los dos van en la GPU, sin
+   recalcular el diseño). La excepción es el desenfoque de los bloques: es corto,
+   solo al entrar, más suave en móvil, y con fill "backwards" el filtro desaparece
+   al terminar, así no queda una capa gráfica extra por cada bloque.
+   Accesibilidad: con prefers-reduced-motion todo queda quieto.
+   Compatibilidad: si el navegador no soporta animation-timeline, la portada y los
+   bloques usan la alternativa de más abajo (main.ts, solo transform y opacity).
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Estado de reposo (igual en todos los navegadores): el velo empieza invisible. */
+.hero-fx-dim { opacity: 0; }
+
+@keyframes hero-zoom { to { transform: scale(1.22); } }
+@keyframes hero-dim  { to { opacity: 0.78; } }
+@keyframes hero-text { to { transform: translateY(-16vh); opacity: 0; } }
+
+/* Títulos: aparecen desde abajo, se quedan quietos y, al salir por arriba, se
+   retrasan un poco (suben más despacio que el resto) mientras se funden.
+   El tramo del 20% al 85% no se mueve, así que al saltar a una sección con el menú
+   el título llega ya nítido. */
+@keyframes fx-title {
+  0%   { opacity: 0; transform: translateY(32px); }
+  20%  { opacity: 1; transform: translateY(0); }
+  85%  { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(44px); }
+}
+/* Bloques: de borrosos y algo bajos a nítidos y en su sitio. */
+@keyframes fx-block {
+  from { opacity: 0; transform: translateY(28px); filter: blur(var(--fx-blur, 8px)); }
+  to   { opacity: 1; transform: none;             filter: blur(0); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    #hero { view-timeline: --hero block; }
+    .hero-fx-media, .hero-fx-dim, .hero-fx-text {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --hero;
+      will-change: transform, opacity;
+    }
+    .hero-fx-media { animation-name: hero-zoom; animation-range: exit 0% exit 100%; }
+    .hero-fx-dim   { animation-name: hero-dim;  animation-range: exit 0% exit 90%; }
+    .hero-fx-text  { animation-name: hero-text; animation-range: exit 0% exit 60%; }
+
+    [data-fx="title"] {
+      animation-name: fx-title;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    [data-fx="block"] {
+      animation-name: fx-block;
+      animation-timing-function: linear;
+      animation-fill-mode: backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    /* (Se escriben las propiedades sueltas, no el atajo animation: el minificador
+       de CSS mete animation-timeline en el atajo y algunos navegadores no lo leen.) */
+    /* En móvil el desenfoque es más corto: cuesta más pintarlo. */
+    @media (hover: none) { [data-fx="block"] { --fx-blur: 4px; } }
+  }
+}
+
+/* Alternativa sin animation-timeline (el script del <head> añade html.fx-fallback):
+   los bloques y títulos entran una vez al verse (IntersectionObserver en main.ts)
+   y la portada reacciona al scroll con requestAnimationFrame. Solo transform y
+   opacity, y sin desenfoque. */
+@supports not (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html.fx-fallback [data-fx] {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    html.fx-fallback [data-fx].is-in { opacity: 1; transform: none; }
+    html.fx-fallback .hero-fx-media,
+    html.fx-fallback .hero-fx-dim,
+    html.fx-fallback .hero-fx-text { will-change: transform, opacity; }
+  }
+}
