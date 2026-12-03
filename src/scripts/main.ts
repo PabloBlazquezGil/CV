@@ -93,6 +93,50 @@ window.addEventListener("scroll", onScroll, { passive: true });
 // (Con "reducir movimiento" no hay desvanecimiento, pero sí se oculta igual.)
 setTimeout(() => hero.removeAttribute("data-intro"), 6000);
 
+// Alternativa al scroll animado por CSS (global.css, "Scrollytelling"): solo se usa
+// en navegadores sin animation-timeline. Layout.astro marca html.fx-fallback antes
+// de pintar; aquí se hace el trabajo que allí hace el CSS.
+if (root.classList.contains("fx-fallback")) {
+  // Títulos y bloques: entran una vez, al verse (el CSS anima transform y opacity).
+  const seen = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in");
+        seen.unobserve(e.target);
+      });
+    },
+    { rootMargin: "0px 0px -8% 0px" },
+  );
+  document.querySelectorAll("[data-fx]").forEach((el) => seen.observe(el));
+
+  // Portada: zoom y velo del vídeo y texto que sube y se funde, según el scroll.
+  const media = hero.querySelector<HTMLElement>(".hero-fx-media")!;
+  const dim = hero.querySelector<HTMLElement>(".hero-fx-dim")!;
+  const text = hero.querySelector<HTMLElement>(".hero-fx-text")!;
+  let queued = false;
+  const paint = () => {
+    queued = false;
+    const p = Math.min(Math.max(window.scrollY / hero.offsetHeight, 0), 1);
+    const t = Math.min(p / 0.6, 1); // el texto termina de fundirse antes que el vídeo
+    media.style.transform = `scale(${1 + 0.22 * p})`;
+    dim.style.opacity = String(0.78 * p);
+    text.style.transform = `translateY(${-16 * t}vh)`;
+    text.style.opacity = String(1 - t);
+  };
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(paint);
+      }
+    },
+    { passive: true },
+  );
+  paint();
+}
+
 // "Expandir todo": abre o cierra todos los puestos de la experiencia a la vez.
 document.querySelectorAll<HTMLButtonElement>("[data-expand-all]").forEach((btn) => {
   const jobs = btn.closest("section")!.querySelectorAll<HTMLDetailsElement>("details[data-job]");

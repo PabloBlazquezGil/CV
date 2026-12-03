@@ -70,6 +70,11 @@ const jsonLd = {
       (function () {
         var d = document.documentElement;
         d.classList.add("js");
+        // Sin animation-timeline (scroll animado por CSS) y sin "reducir movimiento":
+        // se activa la alternativa de main.ts. Se decide aquí, antes de pintar.
+        var noCss = !(window.CSS && CSS.supports && CSS.supports("animation-timeline: view()"));
+        var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (noCss && !still) d.classList.add("fx-fallback");
         var fromUrl = new URLSearchParams(location.search).get("lang");
         var saved = null;
         try { saved = localStorage.getItem("lang"); } catch (e) {}
